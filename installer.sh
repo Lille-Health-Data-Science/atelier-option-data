@@ -7,12 +7,25 @@
 set -euo pipefail
 KIT="$(cd "$(dirname "$0")" && pwd)"
 DEPOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-PY="${PYTHON:-python3}"
+# Python 3.10 à 3.13, avec venv. Les Codespaces récents ont Python 3.14 par défaut, mais aussi un 3.13
+# dans /usr/local/python : on prend le premier Python pris en charge.
+python_ok() {
+  "$1" -c 'import sys, venv, ensurepip; sys.exit(0 if (3, 10) <= sys.version_info[:2] <= (3, 13) else 1)' >/dev/null 2>&1
+}
+PY=""
+for c in ${PYTHON:-} python3 python3.12 python3.13 python3.11 python3.10 \
+         /usr/local/python/3.12*/bin/python3 /usr/local/python/3.13*/bin/python3 \
+         /usr/local/python/3.11*/bin/python3 /usr/local/python/3.10*/bin/python3; do
+  { command -v "$c" >/dev/null 2>&1 || [ -x "$c" ]; } || continue
+  if python_ok "$c"; then PY="$(command -v "$c" 2>/dev/null || echo "$c")"; break; fi
+done
+if [ -z "$PY" ]; then
+  echo "Aucun Python 3.10 à 3.13 utilisable (avec venv) n'a été trouvé. Utilisez un Codespace,"
+  echo "ou indiquez-en un : PYTHON=/chemin/vers/python3.12 bash $KIT/installer.sh"
+  exit 1
+fi
 VER="$("$PY" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
-case "$VER" in
-  3.10|3.11|3.12|3.13) ;;
-  *) echo "Python $VER n'est pas pris en charge (il faut 3.10 à 3.13). Utilisez un Codespace."; exit 1 ;;
-esac
+echo "Python $VER : $PY"
 
 echo "== 1/4 · Votre fiche de mission et vos données"
 if [ -n "${1:-}" ]; then
