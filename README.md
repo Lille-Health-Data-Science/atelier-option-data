@@ -1,7 +1,8 @@
 # Atelier évalué · option Data · M2 Data Science en santé
 
-Séance 4 (Université de Lille) : **samedi 12 décembre 2026, 9 h – 12 h**. Atelier individuel, noté, qui assemble
-les trois séances : FHIR, Airflow, OpenSearch (et EDS-NLP).
+Séance 4 (Université de Lille) : lancé le samedi 12 décembre 2026, **à rendre au plus tard le samedi 16 janvier 2027
+à 18 h** (heure de Paris). Atelier individuel, noté, qui assemble les trois séances : FHIR, Airflow, OpenSearch
+(et EDS-NLP).
 
 Ce dépôt est le **kit** : vous ne travaillez pas dedans. Vous l'installez dans **votre dépôt de rendu**
 (`<nom>.<prenom>.optiondata.2026`), où il crée un dossier `atelier/` avec votre fiche de mission et vos données.
@@ -49,7 +50,8 @@ source .venv/bin/activate        # dans chaque nouveau terminal
 git add atelier && git commit -m "Partie A" && git push
 ```
 
-Dernier `git push` avant **12 h 00**. Ce qui est noté : `atelier/rendu/` et votre code.
+Dernier `git push` avant le **samedi 16 janvier 2027 à 18 h** (heure de Paris). Ce qui est noté : `atelier/rendu/`
+et votre code.
 
 ## Contenu du kit
 

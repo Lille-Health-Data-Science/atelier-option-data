@@ -1,6 +1,7 @@
 # Atelier évalué · De la ressource FHIR à la cohorte
 
-M2 Data Science en santé · option Data · samedi 12 décembre 2026, 9 h – 12 h · **travail individuel**, noté sur 20.
+M2 Data Science en santé · option Data · lancé en séance le samedi 12 décembre 2026 · **travail individuel**, noté
+sur 20 · **à rendre au plus tard le samedi 16 janvier 2027 à 18 h (heure de Paris)**.
 
 ## La situation
 
@@ -34,7 +35,7 @@ Toutes les données sont fictives : aucun patient réel.
   rien. Les codes rendus sont aussi comparés entre eux.
 
 **Ce qui est autorisé.** Vos cours, vos TD, la documentation et les assistants IA. Le travail reste individuel :
-aucun échange entre étudiants pendant l'atelier. Vous répondez de tout ce que vous rendez, et **toutes les réponses
+aucun échange entre étudiants jusqu'à la date limite. Vous répondez de tout ce que vous rendez, et **toutes les réponses
 rédigées sont comparées entre étudiants** : deux réponses identiques ou presque seront examinées comme une recopie.
 Vos questions portent sur vos propres documents ; une réponse qui cite ceux d'une autre fiche ne rapporte rien.
 
@@ -46,7 +47,8 @@ Dans chaque fichier, les passages à écrire lèvent `NotImplementedError("A2 : 
 git add atelier && git commit -m "Partie A" && git push
 ```
 
-Le dernier `git push` doit partir avant **12 h 00**. Plusieurs commits valent mieux qu'un seul à la fin.
+Le dernier `git push` doit partir avant le **samedi 16 janvier 2027 à 18 h** (heure de Paris) : un commit plus
+tardif n'est pas corrigé. Plusieurs commits valent mieux qu'un seul à la fin.
 
 **Si une partie vous bloque**, passez à la suivante avec les fichiers de reprise (encadrés « Reprise »). Une partie
 faite sur le lot de reprise est notée normalement ; seule la partie contournée est perdue.
